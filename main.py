@@ -20,6 +20,7 @@ def write_entry(entry: str, out_dir: str) -> str:
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8") as f:
         f.write(entry + "\n")
+    os.chmod(path, 0o644)  # make.fun collects /output as another user
     return path
 
 
