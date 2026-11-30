@@ -10,12 +10,21 @@ import os
 ENTRY = "TypeScript hired a bouncer to check every type at the door, then handed `any` a VIP pass and stopped asking questions."
 
 
-def main() -> None:
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+def resolve_output_dir() -> str:
+    return os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+
+
+def write_entry(entry: str, out_dir: str) -> str:
+    assert len(entry) <= 160, "roast line must fit the 160-character limit"
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8") as f:
-        f.write(ENTRY + "\n")
+        f.write(entry + "\n")
+    return path
+
+
+def main() -> None:
+    write_entry(ENTRY, resolve_output_dir())
     print(ENTRY)
 
 
